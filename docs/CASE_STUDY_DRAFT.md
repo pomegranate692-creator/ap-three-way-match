@@ -13,7 +13,7 @@
 
 **Architecture in one paragraph.** PDF → pdf.js word boxes → deterministic rules extractor (optional Claude adapter behind a grounding check) → decimal-math reconciliation engine → typed exceptions → human review in a React UI → role-gated approval state machine → SQLite with an append-only audit table → file-only export. AI and money are separated by design: the engine has no model dependency, and the model (when enabled) can only propose grounded fields or reword explanations whose numbers are verified.
 
-**Constraints and decisions.** Synthetic data only; OCR only for PNG/JPEG scans (tesseract.js, five synthetic scans tested); no live LLM (no key); demo identity instead of real auth; three layout families; exclusive sales tax only.
+**Constraints and decisions.** Synthetic data only; OCR only for PNG/JPEG scans (tesseract.js; tested only on synthetic scans, with 129 of 395 fields read correctly on a 10-image degraded-photo stress set); no live LLM (no key); demo identity instead of real auth; three layout families; exclusive sales tax only.
 
 **Validated results (MEASURED, synthetic).** All 8 seeded discrepancies detected with the intended exception code and 0 false alarms on 17 clean bundles (baselines: total-only F1 50%, zero-tolerance F1 61.5%); field F1 100% on 72 documents; 112 unit/integration tests and 6 browser tests passing; invoice analysis ≈ 2 ms median. **Not measured:** human time saved, real-world accuracy, user satisfaction, LLM cost.
 

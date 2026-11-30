@@ -6,25 +6,25 @@
     "documents": 10,
     "all": {
       "expected": 395,
-      "correct": 46,
-      "wrong": 3,
-      "missed": 346,
+      "correct": 129,
+      "wrong": 10,
+      "missed": 256,
       "spurious": 0,
       "confidentErrors": 1,
       "confidentWrong": 1,
       "confidentSpurious": 0,
-      "correctButFlagged": 11
+      "correctButFlagged": 41
     },
     "critical": {
       "expected": 276,
-      "correct": 31,
-      "wrong": 0,
-      "missed": 245,
+      "correct": 86,
+      "wrong": 3,
+      "missed": 187,
       "spurious": 0,
       "confidentErrors": 0,
       "confidentWrong": 0,
       "confidentSpurious": 0,
-      "correctButFlagged": 6
+      "correctButFlagged": 29
     }
   },
   "byLevel": {
@@ -32,50 +32,50 @@
       "documents": 3,
       "all": {
         "expected": 94,
-        "correct": 39,
-        "wrong": 2,
-        "missed": 53,
+        "correct": 45,
+        "wrong": 3,
+        "missed": 46,
         "spurious": 0,
         "confidentErrors": 1,
         "confidentWrong": 1,
         "confidentSpurious": 0,
-        "correctButFlagged": 7
+        "correctButFlagged": 19
       },
       "critical": {
         "expected": 66,
-        "correct": 28,
+        "correct": 34,
         "wrong": 0,
-        "missed": 38,
+        "missed": 32,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 4
+        "correctButFlagged": 15
       }
     },
     "medium": {
       "documents": 4,
       "all": {
         "expected": 164,
-        "correct": 7,
-        "wrong": 1,
-        "missed": 156,
+        "correct": 84,
+        "wrong": 7,
+        "missed": 73,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 4
+        "correctButFlagged": 22
       },
       "critical": {
         "expected": 108,
-        "correct": 3,
-        "wrong": 0,
-        "missed": 105,
+        "correct": 52,
+        "wrong": 3,
+        "missed": 53,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 2
+        "correctButFlagged": 14
       }
     },
     "heavy": {
@@ -111,13 +111,13 @@
       "damage": "light",
       "docTypeRead": "INVOICE",
       "docTypeRecognised": true,
-      "ocrMeanConfidence": 0.819,
+      "ocrMeanConfidence": 0.837,
       "riskFlags": [],
       "all": {
         "expected": 35,
-        "correct": 8,
+        "correct": 9,
         "wrong": 1,
-        "missed": 26,
+        "missed": 25,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
@@ -126,9 +126,9 @@
       },
       "critical": {
         "expected": 22,
-        "correct": 5,
+        "correct": 6,
         "wrong": 0,
-        "missed": 17,
+        "missed": 16,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
@@ -138,16 +138,16 @@
       "outcomes": [
         {
           "key": "docNumber",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.883,
           "expected": "QF-30417",
-          "got": null,
+          "got": "QF-30417",
           "critical": true
         },
         {
           "key": "poRef",
           "kind": "wrong",
-          "conf": 0.237,
+          "conf": 0.105,
           "expected": "PO-55102",
           "got": "~~",
           "critical": false
@@ -155,7 +155,7 @@
         {
           "key": "supplierName",
           "kind": "correct",
-          "conf": 0.663,
+          "conf": 0.782,
           "expected": "Quillfeather Print Works",
           "got": "Quillfeather Print Works",
           "critical": false
@@ -187,7 +187,7 @@
         {
           "key": "taxRate",
           "kind": "correct",
-          "conf": 0.835,
+          "conf": 0.912,
           "expected": "8.25",
           "got": "8.25",
           "critical": false
@@ -424,35 +424,35 @@
       "damage": "light",
       "docTypeRead": "INVOICE",
       "docTypeRecognised": true,
-      "ocrMeanConfidence": 0.752,
+      "ocrMeanConfidence": 0.944,
       "riskFlags": [],
       "all": {
         "expected": 35,
-        "correct": 29,
-        "wrong": 0,
-        "missed": 6,
+        "correct": 34,
+        "wrong": 1,
+        "missed": 0,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 4
+        "correctButFlagged": 16
       },
       "critical": {
         "expected": 26,
-        "correct": 21,
+        "correct": 26,
         "wrong": 0,
-        "missed": 5,
+        "missed": 0,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 2
+        "correctButFlagged": 13
       },
       "outcomes": [
         {
           "key": "docNumber",
           "kind": "correct",
-          "conf": 0.883,
+          "conf": 0.863,
           "expected": "TH-100823",
           "got": "TH-100823",
           "critical": true
@@ -460,7 +460,7 @@
         {
           "key": "poRef",
           "kind": "correct",
-          "conf": 0.892,
+          "conf": 0.854,
           "expected": "WL-4471-B",
           "got": "WL-4471-B",
           "critical": false
@@ -475,10 +475,10 @@
         },
         {
           "key": "supplierTaxId",
-          "kind": "correct",
-          "conf": 0.77,
+          "kind": "wrong",
+          "conf": 0.5,
           "expected": "82-5540913",
-          "got": "82-5540913",
+          "got": "82-5540013",
           "critical": false
         },
         {
@@ -492,7 +492,7 @@
         {
           "key": "docDate",
           "kind": "correct",
-          "conf": 0.47,
+          "conf": 0.912,
           "expected": "2026-04-02",
           "got": "2026-04-02",
           "critical": true
@@ -500,7 +500,7 @@
         {
           "key": "taxRate",
           "kind": "correct",
-          "conf": 0.922,
+          "conf": 0.912,
           "expected": "7",
           "got": "7",
           "critical": false
@@ -516,7 +516,7 @@
         {
           "key": "taxTotal",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.892,
           "expected": "91.78",
           "got": "91.78",
           "critical": true
@@ -540,7 +540,7 @@
         {
           "key": "line.1.description",
           "kind": "correct",
-          "conf": 0.864,
+          "conf": 0.874,
           "expected": "PVC elbow 2in",
           "got": "PVC elbow 2in",
           "critical": false
@@ -556,63 +556,63 @@
         {
           "key": "line.1.unitPrice",
           "kind": "correct",
-          "conf": 0.922,
+          "conf": 0.931,
           "expected": "3.85",
           "got": "3.85",
           "critical": true
         },
         {
           "key": "line.1.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.922,
           "expected": "231",
-          "got": null,
+          "got": "231",
           "critical": true
         },
         {
           "key": "line.2.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.5,
           "expected": "HY-118",
-          "got": null,
+          "got": "HY-118",
           "critical": true
         },
         {
           "key": "line.2.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.5,
           "expected": "Ball valve brass 1in",
-          "got": null,
+          "got": "Ball valve brass 1in",
           "critical": false
         },
         {
           "key": "line.2.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.5,
           "expected": "24",
-          "got": null,
+          "got": "24",
           "critical": true
         },
         {
           "key": "line.2.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.5,
           "expected": "14.2",
-          "got": null,
+          "got": "14.2",
           "critical": true
         },
         {
           "key": "line.2.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.5,
           "expected": "340.8",
-          "got": null,
+          "got": "340.8",
           "critical": true
         },
         {
           "key": "line.3.sku",
           "kind": "correct",
-          "conf": 0.892,
+          "conf": 0.5,
           "expected": "HY-203",
           "got": "HY-203",
           "critical": true
@@ -620,7 +620,7 @@
         {
           "key": "line.3.description",
           "kind": "correct",
-          "conf": 0.442,
+          "conf": 0.47,
           "expected": "Pipe cement 8oz",
           "got": "Pipe cement 8oz",
           "critical": false
@@ -628,7 +628,7 @@
         {
           "key": "line.3.qty",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.5,
           "expected": "12",
           "got": "12",
           "critical": true
@@ -636,7 +636,7 @@
         {
           "key": "line.3.unitPrice",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.5,
           "expected": "6.95",
           "got": "6.95",
           "critical": true
@@ -644,7 +644,7 @@
         {
           "key": "line.3.amount",
           "kind": "correct",
-          "conf": 0.922,
+          "conf": 0.5,
           "expected": "83.4",
           "got": "83.4",
           "critical": true
@@ -652,7 +652,7 @@
         {
           "key": "line.4.sku",
           "kind": "correct",
-          "conf": 0.883,
+          "conf": 0.5,
           "expected": "HY-310",
           "got": "HY-310",
           "critical": true
@@ -660,7 +660,7 @@
         {
           "key": "line.4.description",
           "kind": "correct",
-          "conf": 0.883,
+          "conf": 0.5,
           "expected": "PTFE tape 3/4in",
           "got": "PTFE tape 3/4in",
           "critical": false
@@ -668,7 +668,7 @@
         {
           "key": "line.4.qty",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.5,
           "expected": "100",
           "got": "100",
           "critical": true
@@ -676,7 +676,7 @@
         {
           "key": "line.4.unitPrice",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.5,
           "expected": "0.89",
           "got": "0.89",
           "critical": true
@@ -684,7 +684,7 @@
         {
           "key": "line.4.amount",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.5,
           "expected": "89",
           "got": "89",
           "critical": true
@@ -692,7 +692,7 @@
         {
           "key": "line.5.sku",
           "kind": "correct",
-          "conf": 0.883,
+          "conf": 0.834,
           "expected": "HY-415",
           "got": "HY-415",
           "critical": true
@@ -700,7 +700,7 @@
         {
           "key": "line.5.description",
           "kind": "correct",
-          "conf": 0.845,
+          "conf": 0.864,
           "expected": "Sump pump 1/3HP",
           "got": "Sump pump 1/3HP",
           "critical": false
@@ -708,7 +708,7 @@
         {
           "key": "line.5.qty",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.922,
           "expected": "3",
           "got": "3",
           "critical": true
@@ -724,7 +724,7 @@
         {
           "key": "line.5.amount",
           "kind": "correct",
-          "conf": 0.931,
+          "conf": 0.922,
           "expected": "567",
           "got": "567",
           "critical": true
@@ -962,29 +962,29 @@
       "damage": "medium",
       "docTypeRead": "INVOICE",
       "docTypeRecognised": true,
-      "ocrMeanConfidence": 0.474,
+      "ocrMeanConfidence": 0.757,
       "riskFlags": [],
       "all": {
         "expected": 40,
-        "correct": 2,
-        "wrong": 0,
-        "missed": 38,
+        "correct": 27,
+        "wrong": 1,
+        "missed": 12,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 2
+        "correctButFlagged": 10
       },
       "critical": {
         "expected": 26,
-        "correct": 0,
+        "correct": 14,
         "wrong": 0,
-        "missed": 26,
+        "missed": 12,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 0
+        "correctButFlagged": 5
       },
       "outcomes": [
         {
@@ -997,34 +997,34 @@
         },
         {
           "key": "poRef",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.883,
           "expected": "B-77120",
-          "got": null,
+          "got": "B-77120",
           "critical": false
         },
         {
           "key": "supplierName",
           "kind": "correct",
-          "conf": 0.782,
+          "conf": 0.765,
           "expected": "Nordlicht Elektro GmbH",
           "got": "Nordlicht Elektro GmbH",
           "critical": false
         },
         {
           "key": "supplierTaxId",
-          "kind": "correct",
-          "conf": 0.456,
+          "kind": "wrong",
+          "conf": 0.238,
           "expected": "DE811234567",
-          "got": "DE811234567",
+          "got": "DES811234567",
           "critical": false
         },
         {
           "key": "currency",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.697,
           "expected": "EUR",
-          "got": null,
+          "got": "EUR",
           "critical": true
         },
         {
@@ -1037,10 +1037,10 @@
         },
         {
           "key": "taxRate",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.691,
           "expected": "19",
-          "got": null,
+          "got": "19",
           "critical": false
         },
         {
@@ -1053,50 +1053,50 @@
         },
         {
           "key": "taxTotal",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.747,
           "expected": "295.41",
-          "got": null,
+          "got": "295.41",
           "critical": true
         },
         {
           "key": "total",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.825,
           "expected": "1850.21",
-          "got": null,
+          "got": "1850.21",
           "critical": true
         },
         {
           "key": "line.1.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.504,
           "expected": "EL-4410",
-          "got": null,
+          "got": "EL-4410",
           "critical": true
         },
         {
           "key": "line.1.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.749,
           "expected": "Kabel NYM-J 3x1,5 Ring 50m",
-          "got": null,
+          "got": "Kabel NYM-J 3x1,5 Ring 50m",
           "critical": false
         },
         {
           "key": "line.1.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.883,
           "expected": "12",
-          "got": null,
+          "got": "12",
           "critical": true
         },
         {
           "key": "line.1.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.836,
           "expected": "ST",
-          "got": null,
+          "got": "ST",
           "critical": false
         },
         {
@@ -1117,34 +1117,34 @@
         },
         {
           "key": "line.2.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.883,
           "expected": "EL-4420",
-          "got": null,
+          "got": "EL-4420",
           "critical": true
         },
         {
           "key": "line.2.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.864,
           "expected": "Schalter Serie 55 weiss",
-          "got": null,
+          "got": "Schalter Serie 55 weiss",
           "critical": false
         },
         {
           "key": "line.2.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "40",
-          "got": null,
+          "got": "40",
           "critical": true
         },
         {
           "key": "line.2.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.893,
           "expected": "ST",
-          "got": null,
+          "got": "ST",
           "critical": false
         },
         {
@@ -1157,42 +1157,42 @@
         },
         {
           "key": "line.2.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.563,
           "expected": "174",
-          "got": null,
+          "got": "174",
           "critical": true
         },
         {
           "key": "line.3.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.873,
           "expected": "EL-4455",
-          "got": null,
+          "got": "EL-4455",
           "critical": true
         },
         {
           "key": "line.3.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.874,
           "expected": "Steckdose 2-fach",
-          "got": null,
+          "got": "Steckdose 2-fach",
           "critical": false
         },
         {
           "key": "line.3.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "40",
-          "got": null,
+          "got": "40",
           "critical": true
         },
         {
           "key": "line.3.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.893,
           "expected": "ST",
-          "got": null,
+          "got": "ST",
           "critical": false
         },
         {
@@ -1213,34 +1213,34 @@
         },
         {
           "key": "line.4.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.892,
           "expected": "EL-5001",
-          "got": null,
+          "got": "EL-5001",
           "critical": true
         },
         {
           "key": "line.4.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.864,
           "expected": "Verteilerkasten 24 TE",
-          "got": null,
+          "got": "Verteilerkasten 24 TE",
           "critical": false
         },
         {
           "key": "line.4.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.582,
           "expected": "3",
-          "got": null,
+          "got": "3",
           "critical": true
         },
         {
           "key": "line.4.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.57,
           "expected": "ST",
-          "got": null,
+          "got": "ST",
           "critical": false
         },
         {
@@ -1261,34 +1261,34 @@
         },
         {
           "key": "line.5.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.892,
           "expected": "EL-5090",
-          "got": null,
+          "got": "EL-5090",
           "critical": true
         },
         {
           "key": "line.5.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.816,
           "expected": "Sicherungsautomat B16",
-          "got": null,
+          "got": "Sicherungsautomat B16",
           "critical": false
         },
         {
           "key": "line.5.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "30",
-          "got": null,
+          "got": "30",
           "critical": true
         },
         {
           "key": "line.5.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.694,
           "expected": "ST",
-          "got": null,
+          "got": "ST",
           "critical": false
         },
         {
@@ -1314,14 +1314,14 @@
       "file": "S05.medium.jpg",
       "damage": "medium",
       "docTypeRead": "INVOICE",
-      "docTypeRecognised": false,
-      "ocrMeanConfidence": 0.501,
+      "docTypeRecognised": true,
+      "ocrMeanConfidence": 0.682,
       "riskFlags": [],
       "all": {
         "expected": 54,
-        "correct": 0,
+        "correct": 3,
         "wrong": 0,
-        "missed": 54,
+        "missed": 51,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
@@ -1330,9 +1330,9 @@
       },
       "critical": {
         "expected": 38,
-        "correct": 0,
+        "correct": 1,
         "wrong": 0,
-        "missed": 38,
+        "missed": 37,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
@@ -1342,10 +1342,10 @@
       "outcomes": [
         {
           "key": "docNumber",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.883,
           "expected": "BL-55190",
-          "got": null,
+          "got": "BL-55190",
           "critical": true
         },
         {
@@ -1358,18 +1358,18 @@
         },
         {
           "key": "supplierName",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.816,
           "expected": "Brightwater Linen Co.",
-          "got": null,
+          "got": "Brightwater Linen Co.",
           "critical": false
         },
         {
           "key": "supplierTaxId",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.864,
           "expected": "GB284771903",
-          "got": null,
+          "got": "GB284771903",
           "critical": false
         },
         {
@@ -1780,24 +1780,24 @@
       "damage": "medium",
       "docTypeRead": "INVOICE",
       "docTypeRecognised": true,
-      "ocrMeanConfidence": 0.605,
+      "ocrMeanConfidence": 0.835,
       "riskFlags": [],
       "all": {
         "expected": 34,
-        "correct": 4,
-        "wrong": 0,
-        "missed": 30,
+        "correct": 29,
+        "wrong": 2,
+        "missed": 3,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 1
+        "correctButFlagged": 2
       },
       "critical": {
         "expected": 22,
-        "correct": 2,
-        "wrong": 0,
-        "missed": 20,
+        "correct": 19,
+        "wrong": 2,
+        "missed": 1,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
@@ -1808,7 +1808,7 @@
         {
           "key": "docNumber",
           "kind": "correct",
-          "conf": 0.844,
+          "conf": 0.873,
           "expected": "PB-20948",
           "got": "PB-20948",
           "critical": true
@@ -1816,7 +1816,7 @@
         {
           "key": "poRef",
           "kind": "correct",
-          "conf": 0.892,
+          "conf": 0.873,
           "expected": "SRL-331",
           "got": "SRL-331",
           "critical": false
@@ -1824,7 +1824,7 @@
         {
           "key": "supplierName",
           "kind": "correct",
-          "conf": 0.816,
+          "conf": 0.808,
           "expected": "Pinecrest Bakery Wholesale",
           "got": "Pinecrest Bakery Wholesale",
           "critical": false
@@ -1839,16 +1839,16 @@
         },
         {
           "key": "currency",
-          "kind": "missed",
-          "conf": null,
+          "kind": "wrong",
+          "conf": 0.771,
           "expected": "CAD",
-          "got": null,
+          "got": "USD",
           "critical": true
         },
         {
           "key": "docDate",
           "kind": "correct",
-          "conf": 0.691,
+          "conf": 0.672,
           "expected": "2026-06-03",
           "got": "2026-06-03",
           "critical": true
@@ -1863,10 +1863,10 @@
         },
         {
           "key": "subtotal",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "1562.5",
-          "got": null,
+          "got": "1562.5",
           "critical": true
         },
         {
@@ -1879,202 +1879,202 @@
         },
         {
           "key": "total",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "1640.63",
-          "got": null,
+          "got": "1640.63",
           "critical": true
         },
         {
           "key": "line.1.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.815,
           "expected": "BK-010",
-          "got": null,
+          "got": "BK-010",
           "critical": true
         },
         {
           "key": "line.1.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.643,
           "expected": "Sourdough loaf 800g",
-          "got": null,
+          "got": "Sourdough loaf 800g",
           "critical": false
         },
         {
           "key": "line.1.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.922,
           "expected": "120",
-          "got": null,
+          "got": "120",
           "critical": true
         },
         {
           "key": "line.1.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.903,
           "expected": "EA",
-          "got": null,
+          "got": "EA",
           "critical": false
         },
         {
           "key": "line.1.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "4.1",
-          "got": null,
+          "got": "4.1",
           "critical": true
         },
         {
           "key": "line.1.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "wrong",
+          "conf": 0.468,
           "expected": "492",
-          "got": null,
+          "got": "492.001",
           "critical": true
         },
         {
           "key": "line.2.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.892,
           "expected": "BK-022",
-          "got": null,
+          "got": "BK-022",
           "critical": true
         },
         {
           "key": "line.2.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "Croissant butter 70g",
-          "got": null,
+          "got": "Croissant butter 70g",
           "critical": false
         },
         {
           "key": "line.2.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "300",
-          "got": null,
+          "got": "300",
           "critical": true
         },
         {
           "key": "line.2.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.893,
           "expected": "EA",
-          "got": null,
+          "got": "EA",
           "critical": false
         },
         {
           "key": "line.2.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.883,
           "expected": "1.35",
-          "got": null,
+          "got": "1.35",
           "critical": true
         },
         {
           "key": "line.2.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "405",
-          "got": null,
+          "got": "405",
           "critical": true
         },
         {
           "key": "line.3.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.892,
           "expected": "BK-031",
-          "got": null,
+          "got": "BK-031",
           "critical": true
         },
         {
           "key": "line.3.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.893,
           "expected": "Rye bread sliced",
-          "got": null,
+          "got": "Rye bread sliced",
           "critical": false
         },
         {
           "key": "line.3.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "60",
-          "got": null,
+          "got": "60",
           "critical": true
         },
         {
           "key": "line.3.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "EA",
-          "got": null,
+          "got": "EA",
           "critical": false
         },
         {
           "key": "line.3.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "3.8",
-          "got": null,
+          "got": "3.8",
           "critical": true
         },
         {
           "key": "line.3.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "228",
-          "got": null,
+          "got": "228",
           "critical": true
         },
         {
           "key": "line.4.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.825,
           "expected": "BK-045",
-          "got": null,
+          "got": "BK-045",
           "critical": true
         },
         {
           "key": "line.4.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.883,
           "expected": "Cinnamon roll tray/12",
-          "got": null,
+          "got": "Cinnamon roll tray/12",
           "critical": false
         },
         {
           "key": "line.4.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.922,
           "expected": "25",
-          "got": null,
+          "got": "25",
           "critical": true
         },
         {
           "key": "line.4.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.903,
           "expected": "TR",
-          "got": null,
+          "got": "TR",
           "critical": false
         },
         {
           "key": "line.4.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "17.5",
-          "got": null,
+          "got": "17.5",
           "critical": true
         },
         {
           "key": "line.4.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "437.5",
-          "got": null,
+          "got": "437.5",
           "critical": true
         }
       ]
@@ -2085,35 +2085,35 @@
       "damage": "medium",
       "docTypeRead": "INVOICE",
       "docTypeRecognised": true,
-      "ocrMeanConfidence": 0.387,
+      "ocrMeanConfidence": 0.776,
       "riskFlags": [],
       "all": {
         "expected": 36,
-        "correct": 1,
-        "wrong": 1,
-        "missed": 34,
+        "correct": 25,
+        "wrong": 4,
+        "missed": 7,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 1
+        "correctButFlagged": 10
       },
       "critical": {
         "expected": 22,
-        "correct": 1,
-        "wrong": 0,
-        "missed": 21,
+        "correct": 18,
+        "wrong": 1,
+        "missed": 3,
         "spurious": 0,
         "confidentErrors": 0,
         "confidentWrong": 0,
         "confidentSpurious": 0,
-        "correctButFlagged": 1
+        "correctButFlagged": 8
       },
       "outcomes": [
         {
           "key": "docNumber",
           "kind": "correct",
-          "conf": 0.786,
+          "conf": 0.708,
           "expected": "KP-981204",
           "got": "KP-981204",
           "critical": true
@@ -2128,10 +2128,10 @@
         },
         {
           "key": "supplierName",
-          "kind": "wrong",
-          "conf": 0.705,
+          "kind": "correct",
+          "conf": 0.5,
           "expected": "Kestrel Industrial Pumps Ltd",
-          "got": "Houston, TX 77003",
+          "got": "Kestrel Industrial Pumps Ltd",
           "critical": false
         },
         {
@@ -2144,18 +2144,18 @@
         },
         {
           "key": "currency",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.779,
           "expected": "USD",
-          "got": null,
+          "got": "USD",
           "critical": true
         },
         {
           "key": "docDate",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "2026-07-18",
-          "got": null,
+          "got": "2026-07-18",
           "critical": true
         },
         {
@@ -2168,10 +2168,10 @@
         },
         {
           "key": "subtotal",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0,
           "expected": "3094.7",
-          "got": null,
+          "got": "3094.7",
           "critical": true
         },
         {
@@ -2184,10 +2184,10 @@
         },
         {
           "key": "freight",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.339,
           "expected": "85",
-          "got": null,
+          "got": "85",
           "critical": false
         },
         {
@@ -2200,42 +2200,42 @@
         },
         {
           "key": "total",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.922,
           "expected": "3304.26",
-          "got": null,
+          "got": "3304.26",
           "critical": true
         },
         {
           "key": "line.1.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "wrong",
+          "conf": 0.525,
           "expected": "KP-7700",
-          "got": null,
+          "got": "ki",
           "critical": true
         },
         {
           "key": "line.1.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "wrong",
+          "conf": 0.23,
           "expected": "Centrifugal pump 2in",
-          "got": null,
+          "got": "Ct intugal «iN",
           "critical": false
         },
         {
           "key": "line.1.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "2",
-          "got": null,
+          "got": "2",
           "critical": true
         },
         {
           "key": "line.1.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "wrong",
+          "conf": 0.731,
           "expected": "EA",
-          "got": null,
+          "got": "FA",
           "critical": false
         },
         {
@@ -2256,146 +2256,146 @@
         },
         {
           "key": "line.2.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.815,
           "expected": "KP-7712",
-          "got": null,
+          "got": "KP-7712",
           "critical": true
         },
         {
           "key": "line.2.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "Mechanical seal kit",
-          "got": null,
+          "got": "Mechanical seal kit",
           "critical": false
         },
         {
           "key": "line.2.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.922,
           "expected": "6",
-          "got": null,
+          "got": "6",
           "critical": true
         },
         {
           "key": "line.2.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.903,
           "expected": "EA",
-          "got": null,
+          "got": "EA",
           "critical": false
         },
         {
           "key": "line.2.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "63.25",
-          "got": null,
+          "got": "63.25",
           "critical": true
         },
         {
           "key": "line.2.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.795,
           "expected": "379.5",
-          "got": null,
+          "got": "379.5",
           "critical": true
         },
         {
           "key": "line.3.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.795,
           "expected": "KP-7740",
-          "got": null,
+          "got": "KP-7740",
           "critical": true
         },
         {
           "key": "line.3.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "wrong",
+          "conf": 0.787,
           "expected": "Impeller bronze",
-          "got": null,
+          "got": "impeller bronze",
           "critical": false
         },
         {
           "key": "line.3.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.922,
           "expected": "4",
-          "got": null,
+          "got": "4",
           "critical": true
         },
         {
           "key": "line.3.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.912,
           "expected": "EA",
-          "got": null,
+          "got": "EA",
           "critical": false
         },
         {
           "key": "line.3.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.378,
           "expected": "212.8",
-          "got": null,
+          "got": "212.8",
           "critical": true
         },
         {
           "key": "line.3.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.766,
           "expected": "851.2",
-          "got": null,
+          "got": "851.2",
           "critical": true
         },
         {
           "key": "line.4.sku",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.582,
           "expected": "KP-7790",
-          "got": null,
+          "got": "KP-7790",
           "critical": true
         },
         {
           "key": "line.4.description",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.893,
           "expected": "Gasket set",
-          "got": null,
+          "got": "Gasket set",
           "critical": false
         },
         {
           "key": "line.4.qty",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.892,
           "expected": "10",
-          "got": null,
+          "got": "10",
           "critical": true
         },
         {
           "key": "line.4.uom",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.874,
           "expected": "EA",
-          "got": null,
+          "got": "EA",
           "critical": false
         },
         {
           "key": "line.4.unitPrice",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.873,
           "expected": "17.4",
-          "got": null,
+          "got": "17.4",
           "critical": true
         },
         {
           "key": "line.4.amount",
-          "kind": "missed",
-          "conf": null,
+          "kind": "correct",
+          "conf": 0.931,
           "expected": "174",
-          "got": null,
+          "got": "174",
           "critical": true
         }
       ]
