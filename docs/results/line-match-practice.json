@@ -1,0 +1,106 @@
+{
+  "set": "practice",
+  "method": "Blind run by a fresh Claude Sonnet session on a Claude plan, all 20 cases in one prompt. Not run through the app's API adapter.",
+  "currentRules": {
+    "n": 20,
+    "correct": 5,
+    "correctMatch": 0,
+    "wrongMatch": 0,
+    "missed": 15,
+    "correctNone": 5
+  },
+  "fuzzy": {
+    "threshold": 0.45,
+    "msPer20": 0.647,
+    "n": 20,
+    "correct": 11,
+    "correctMatch": 10,
+    "wrongMatch": 7,
+    "missed": 2,
+    "correctNone": 1
+  },
+  "ai": {
+    "n": 20,
+    "correct": 20,
+    "correctMatch": 15,
+    "wrongMatch": 0,
+    "missed": 0,
+    "correctNone": 5
+  },
+  "apiCostUsd": "not measured",
+  "aiLatency": "not measured per line",
+  "wrong": [
+    {
+      "id": "LM03",
+      "type": "abbrev",
+      "invoice": "NTRL GLV PF BLU LG 100/BX",
+      "answer": 3,
+      "ai": 3,
+      "fuzzy": null
+    },
+    {
+      "id": "LM07",
+      "type": "abbrev",
+      "invoice": "BRG BALL 6204 2RS",
+      "answer": 3,
+      "ai": 3,
+      "fuzzy": 2
+    },
+    {
+      "id": "LM09",
+      "type": "wording",
+      "invoice": "Box cutter, retractable",
+      "answer": 3,
+      "ai": 3,
+      "fuzzy": null
+    },
+    {
+      "id": "LM13",
+      "type": "wording",
+      "invoice": "Garbanzo beans, canned, #10",
+      "answer": 3,
+      "ai": 3,
+      "fuzzy": 4
+    },
+    {
+      "id": "LM17",
+      "type": "unit",
+      "invoice": "Thermal labels 4x6, 1 carton = 4 rolls of 1000",
+      "answer": 1,
+      "ai": 1,
+      "fuzzy": 4
+    },
+    {
+      "id": "LM31",
+      "type": "none",
+      "invoice": "Hex cap screw M12x60 zinc 50/bx",
+      "answer": null,
+      "ai": null,
+      "fuzzy": 4
+    },
+    {
+      "id": "LM35",
+      "type": "none",
+      "invoice": "Tomato sauce #10 6/cs",
+      "answer": null,
+      "ai": null,
+      "fuzzy": 3
+    },
+    {
+      "id": "LM37",
+      "type": "none",
+      "invoice": "LED tube T8 4ft 5000K",
+      "answer": null,
+      "ai": null,
+      "fuzzy": 4
+    },
+    {
+      "id": "LM39",
+      "type": "none",
+      "invoice": "Power bit Phillips #2 x 2in 10pk",
+      "answer": null,
+      "ai": null,
+      "fuzzy": 4
+    }
+  ]
+}
