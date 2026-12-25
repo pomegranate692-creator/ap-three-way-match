@@ -258,6 +258,7 @@ function ExceptionsTab({ d, focus, reload }: { d: Detail; focus(docId: string, k
           </div>
         )}
         <p className="small muted"><b>Suggested:</b> {e.suggestedAction}</p>
+        {e.code === "UNORDERED_ITEM" && e.status === "open" && !locked && l?.invLine && app.meta?.llm.enabled && <LineSuggest bundleId={d.bundle.id} line={l.invLine} reload={reload} />}
         <div className="explain-note"><AiBadge ai={false} label="Template" /> Wording is filled from the computed figures — no AI wrote this explanation.</div>
         {e.status === "open" ? (
           <div className="row" title={why}>
@@ -286,6 +287,27 @@ function ExceptionsTab({ d, focus, reload }: { d: Detail; focus(docId: string, k
           onConfirm={async (note) => { await api("POST", `/api/exceptions/${dlg.exc.id}/resolve`, { status: dlg.status, note }); setDlg(null); app.notify("Recorded in the audit trail."); reload(); }}
         />
       )}
+    </div>
+  );
+}
+
+interface Suggestion { invoiceDocumentId: string; fieldKey: string; match: { sku: string; description: string | null } | null; reason: string }
+/** AI proposes a PO line; approving it is an ordinary, audited field correction that re-runs the deterministic match. */
+function LineSuggest({ bundleId, line, reload }: { bundleId: string; line: number; reload(): void }) {
+  const app = useApp();
+  const [busy, setBusy] = useState(false);
+  const [s, setS] = useState<Suggestion | null>(null);
+  const act = async (f: () => Promise<void>) => { setBusy(true); try { await f(); } catch (e) { app.notify((e as Error).message, "bad"); } finally { setBusy(false); } };
+  const ask = () => act(async () => setS(await api<Suggestion>("POST", `/api/bundles/${bundleId}/lines/${line}/suggest`)));
+  const approve = () => act(async () => {
+    await api("PUT", `/api/documents/${s!.invoiceDocumentId}/fields/${encodeURIComponent(s!.fieldKey)}`, { value: s!.match!.sku, reason: `Approved AI suggestion: same item as PO ${s!.match!.sku}` });
+    app.notify("Approved. The match was recalculated by the rules."); reload();
+  });
+  return (
+    <div className="explain-note" aria-live="polite">
+      {!s ? <button className="btn sm" disabled={busy} onClick={ask}><Icon.spark /> {busy ? "Asking…" : "Suggest a PO line"}</button>
+        : <><AiBadge ai label="AI suggestion" /> {s.match ? <>Same item as <b className="mono">{s.match.sku}</b> {s.match.description}?</> : <>No PO line looks like the same item.</>} {s.reason}
+          <span className="row" style={{ marginTop: 6 }}>{s.match && <button className="btn sm" disabled={busy} onClick={approve}>Approve and recheck</button>}<button className="btn sm ghost" disabled={busy} onClick={() => setS(null)}>Dismiss</button></span></>}
     </div>
   );
 }
@@ -404,7 +426,7 @@ const ACTION_TEXT: Record<string, string> = {
   "document.uploaded": "Document uploaded", "document.loaded_demo": "Demo document loaded", "document.extracted": "Fields extracted", "bundle.created": "Bundle created", "match.run": "Three-way match run",
   "field.corrected": "Field corrected", "exception.waived": "Exception accepted as is", "exception.resolved": "Exception resolved", "exception.overridden": "Exception overridden", "exception.reopened": "Exception reopened",
   "exception.cleared": "Exception cleared by new data", "approval.approved": "Approved", "approval.rejected": "Rejected", "approval.held": "Put on hold", "approval.reopened": "Reopened", "approval.superseded": "Approval superseded by new data",
-  "export.executed": "Approved record exported to file", "export.created": "Exception record exported", "settings.updated": "Settings changed", "ai.summary_created": "AI summary created",
+  "export.executed": "Approved record exported to file", "export.created": "Exception record exported", "settings.updated": "Settings changed", "ai.summary_created": "AI summary created", "ai.line_suggested": "AI suggested a PO line", "ai.line_failed": "AI suggestion failed",
 };
 function HistoryTab({ d, tz }: { d: Detail; tz: string }) {
   const [kind, setKind] = useState<"all" | "human" | "auto">("all");

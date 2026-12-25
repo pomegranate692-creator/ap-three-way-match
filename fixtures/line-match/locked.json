@@ -1,6 +1,6 @@
 {
- "note": "Synthetic. Written by AI. Labels pending human check.",
- "labelStatus": "pending",
+ "note": "Synthetic. Written and labelled by AI, then all 20 answers reviewed by Romaan Malik on 2026-12-25 with no changes.",
+ "labelStatus": "human-reviewed",
  "cases": [
   {
    "id": "LM02",

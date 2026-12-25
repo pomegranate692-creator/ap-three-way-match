@@ -80,7 +80,7 @@ Output: {"fields":[{"key":string,"value":string|null,"raw":string,"wordIds":stri
 
     async suggestLine({ invoice, poLines }) {
       const text = await client.complete({
-        maxTokens: 200,
+        maxTokens: 1000,
         system: `You help an accounts-payable clerk find which purchase order line, if any, an invoice line refers to. ${UNTRUSTED_RULES}
 Suppliers use their own codes, abbreviations and units. Match only when it is the same item: size, material, grade, color and pack quantity must all agree after unit conversion. If any of these differ, or the line is a fee, or you are not sure, answer null. A wrong match is worse than no match.
 Output: {"match": number|null, "reason": string}. "match" is the option number. "reason" is one short sentence.`,

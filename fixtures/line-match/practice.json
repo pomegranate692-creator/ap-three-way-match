@@ -1,6 +1,6 @@
 {
- "note": "Synthetic. Written by AI. Labels pending human check.",
- "labelStatus": "pending",
+ "note": "Synthetic. Written and labelled by AI. Not reviewed by a person.",
+ "labelStatus": "ai-written",
  "cases": [
   {
    "id": "LM01",
