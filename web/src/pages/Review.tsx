@@ -306,8 +306,8 @@ function LineSuggest({ bundleId, line, reload }: { bundleId: string; line: numbe
   return (
     <div className="explain-note" aria-live="polite">
       {!s ? <button className="btn sm" disabled={busy} onClick={ask}><Icon.spark /> {busy ? "Asking…" : "Suggest a PO line"}</button>
-        : <><AiBadge ai label="AI suggestion" /> {s.match ? <>Same item as <b className="mono">{s.match.sku}</b> {s.match.description}?</> : <>No PO line looks like the same item.</>} {s.reason}
-          <span className="row" style={{ marginTop: 6 }}>{s.match && <button className="btn sm" disabled={busy} onClick={approve}>Approve and recheck</button>}<button className="btn sm ghost" disabled={busy} onClick={() => setS(null)}>Dismiss</button></span></>}
+        : <><AiBadge ai label="AI suggestion" /> <div><p style={{ margin: 0 }}>{s.match ? <>Same item as <b className="mono">{s.match.sku}</b> {s.match.description}?</> : <>No PO line looks like the same item.</>} {s.reason}</p>
+          <span className="row" style={{ marginTop: 6 }}>{s.match && <button className="btn sm" disabled={busy} onClick={approve}>Approve and recheck</button>}<button className="btn sm ghost" disabled={busy} onClick={() => setS(null)}>Dismiss</button></span></div></>}
     </div>
   );
 }
