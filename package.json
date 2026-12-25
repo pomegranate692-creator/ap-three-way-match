@@ -18,6 +18,7 @@
     "seed": "tsx scripts/seed.ts",
     "eval": "tsx scripts/eval.ts",
     "eval:stress": "tsx scripts/eval-stress.ts",
+    "eval:lines": "tsx scripts/eval-lines.ts",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",

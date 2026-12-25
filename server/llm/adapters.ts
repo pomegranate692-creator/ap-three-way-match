@@ -16,7 +16,13 @@ export interface LlmAdapters {
   extract?(layer: TextLayer, rules: ExtractionResult): Promise<ExtractionResult | null>;
   /** Plain-language summary of deterministic exceptions. Returned text has been number-verified. */
   explain?(input: ExplainInput): Promise<string | null>;
+  /** Suggest which PO line an unpaired invoice line refers to. A suggestion only: a person must approve it, and it carries no amounts. */
+  suggestLine?(input: LineSuggestInput): Promise<LineSuggestion>;
 }
+export interface LineText { sku: string | null; description: string; uom: string | null }
+export interface LineSuggestInput { invoice: LineText; poLines: LineText[] }
+/** match = 1-based position in poLines, or null when no PO line is the same item. */
+export interface LineSuggestion { match: number | null; reason: string }
 export interface ExplainInput {
   bundleLabel: string;
   recommendation: string;
@@ -37,6 +43,7 @@ const FieldOut = z.object({
   raw: z.string(),
   wordIds: z.array(z.string()).min(1).max(40),
 });
+const SuggestOut = z.object({ match: z.number().int().min(1).nullable(), reason: z.string().min(1).max(300) });
 const ExtractOut = z.object({ fields: z.array(FieldOut).max(200) });
 
 export function createClaudeAdapters(opts: ClaudeClientOptions, mode: "live" | "mock" = "live"): LlmAdapters & { client: ClaudeClient } {
@@ -69,6 +76,19 @@ Output: {"fields":[{"key":string,"value":string|null,"raw":string,"wordIds":stri
         };
       });
       return { ...rules, fields, lineCount: rules.lineCount, warnings: [] };
+    },
+
+    async suggestLine({ invoice, poLines }) {
+      const text = await client.complete({
+        maxTokens: 200,
+        system: `You help an accounts-payable clerk find which purchase order line, if any, an invoice line refers to. ${UNTRUSTED_RULES}
+Suppliers use their own codes, abbreviations and units. Match only when it is the same item: size, material, grade, color and pack quantity must all agree after unit conversion. If any of these differ, or the line is a fee, or you are not sure, answer null. A wrong match is worse than no match.
+Output: {"match": number|null, "reason": string}. "match" is the option number. "reason" is one short sentence.`,
+        user: `<document>\n${JSON.stringify({ invoiceLine: invoice, options: poLines.map((l, i) => ({ option: i + 1, ...l })) })}\n</document>`,
+      });
+      const out = SuggestOut.safeParse(extractJson(text));
+      if (!out.success || (out.data.match ?? 1) > poLines.length) throw new LlmUnavailable("model output failed schema validation", "bad_output");
+      return out.data;
     },
 
     async explain(input) {

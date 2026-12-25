@@ -9,7 +9,8 @@ export interface ClaudeRequest {
   user: string;
   maxTokens: number;
 }
-export type Transport = (req: ClaudeRequest, opts: { signal: AbortSignal; model: string; apiKey: string }) => Promise<{ status: number; text: string }>;
+export interface TokenUsage { inputTokens: number; outputTokens: number }
+export type Transport = (req: ClaudeRequest, opts: { signal: AbortSignal; model: string; apiKey: string }) => Promise<{ status: number; text: string; usage?: TokenUsage }>;
 
 export class LlmUnavailable extends Error {
   constructor(message: string, readonly reason: "disabled" | "circuit_open" | "rate_limited" | "timeout" | "http_error" | "bad_output") {
@@ -40,8 +41,8 @@ export const defaultTransport: Transport = async (req, { signal, model, apiKey }
   const body = await res.text();
   if (!res.ok) return { status: res.status, text: body };
   try {
-    const j = JSON.parse(body) as { content?: { type: string; text?: string }[] };
-    return { status: 200, text: (j.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "").join("") };
+    const j = JSON.parse(body) as { content?: { type: string; text?: string }[]; usage?: { input_tokens?: number; output_tokens?: number } };
+    return { status: 200, text: (j.content ?? []).filter((c) => c.type === "text").map((c) => c.text ?? "").join(""), usage: { inputTokens: j.usage?.input_tokens ?? 0, outputTokens: j.usage?.output_tokens ?? 0 } };
   } catch {
     return { status: 502, text: "unparseable response" };
   }
@@ -53,6 +54,8 @@ export class ClaudeClient {
   private stamps: number[] = [];
   private readonly o: Required<Omit<ClaudeClientOptions, "transport">> & { transport: Transport };
   calls = 0;
+  /** Running token total, so callers can report cost and stop at a spending cap. */
+  readonly usage: TokenUsage = { inputTokens: 0, outputTokens: 0 };
 
   constructor(opts: ClaudeClientOptions) {
     this.o = {
@@ -87,6 +90,8 @@ export class ClaudeClient {
         if (r.status === 200) {
           this.failures = 0;
           this.openedAt = null;
+          this.usage.inputTokens += r.usage?.inputTokens ?? 0;
+          this.usage.outputTokens += r.usage?.outputTokens ?? 0;
           return r.text;
         }
         lastErr = new LlmUnavailable(`HTTP ${r.status}`, "http_error");
