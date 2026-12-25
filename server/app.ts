@@ -17,7 +17,7 @@ import { createExport, exportFile, listExports } from "./services/exports.ts";
 import { deleteBundle, exportOrgData, loadDemoData, loadMissingPoScenario, wipeOrgData } from "./services/demo.ts";
 import { getDashboard, type SourceFilter } from "./services/dashboard.ts";
 import { deleteDocument, listDocuments } from "./services/documents.ts";
-import { generateAiSummary } from "./services/ai.ts";
+import { generateAiSummary, suggestPoLine } from "./services/ai.ts";
 import { getSettings } from "./services/common.ts";
 import { passwordGate } from "./access.ts";
 
@@ -220,6 +220,7 @@ export function createApp(opts: AppOptions) {
     return c.json(decide(ctxOf(c), c.req.param("id"), b, c.req.header("idempotency-key") ?? null));
   });
   app.post("/api/bundles/:id/ai-summary", async (c) => c.json(await generateAiSummary(ctxOf(c), c.req.param("id"))));
+  app.post("/api/bundles/:id/lines/:index/suggest", async (c) => c.json(await suggestPoLine(ctxOf(c), c.req.param("id"), Number(c.req.param("index")))));
   app.delete("/api/documents/:id", (c) => c.json(deleteDocument(ctxOf(c), c.req.param("id"))));
   app.delete("/api/bundles/:id", (c) => c.json(deleteBundle(ctxOf(c), c.req.param("id"))));
   app.put("/api/settings", async (c) => {

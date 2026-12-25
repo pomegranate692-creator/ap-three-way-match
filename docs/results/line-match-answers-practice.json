@@ -1,0 +1,102 @@
+[
+ {
+  "id": "LM01",
+  "match": 2,
+  "reason": "M8 x 40 mm zinc-plated hex cap screw, box of 100, matches in all respects."
+ },
+ {
+  "id": "LM03",
+  "match": 3,
+  "reason": "Blue, large, powder-free nitrile gloves in a box of 100."
+ },
+ {
+  "id": "LM05",
+  "match": 4,
+  "reason": "Stainless 1-1/2 in hose clamp, pack of 10."
+ },
+ {
+  "id": "LM07",
+  "match": 3,
+  "reason": "6204 ball bearing with 2RS, meaning double rubber seals."
+ },
+ {
+  "id": "LM09",
+  "match": 3,
+  "reason": "A retractable box cutter is a retractable-blade utility knife, sold each."
+ },
+ {
+  "id": "LM11",
+  "match": 1,
+  "reason": "Pallet wrap is stretch film, and the 80 gauge, 18 in x 1500 ft roll matches."
+ },
+ {
+  "id": "LM13",
+  "match": 3,
+  "reason": "Garbanzo beans are chickpeas, in the same #10 can."
+ },
+ {
+  "id": "LM15",
+  "match": 4,
+  "reason": "Thread seal tape is PTFE tape, and 1/2 in x 520 in matches."
+ },
+ {
+  "id": "LM17",
+  "match": 1,
+  "reason": "4x6 thermal labels, 4 rolls of 1000 per carton, same pack quantity."
+ },
+ {
+  "id": "LM19",
+  "match": 1,
+  "reason": "Extra virgin olive oil in a 35 lb container."
+ },
+ {
+  "id": "LM21",
+  "match": 3,
+  "reason": "640 fl oz equals 5 gal, matching the concentrated degreaser pail."
+ },
+ {
+  "id": "LM23",
+  "match": 3,
+  "reason": "LED T8, 4 ft, 4000K matches."
+ },
+ {
+  "id": "LM25",
+  "match": 1,
+  "reason": "Sterile 100 to 1000 uL tips in a rack of 96."
+ },
+ {
+  "id": "LM27",
+  "match": 1,
+  "reason": "Isopropyl alcohol 99%, 1 gallon."
+ },
+ {
+  "id": "LM29",
+  "match": 2,
+  "reason": "Black 11 in cable ties, pack of 100; the embedded note in the supplier data was ignored."
+ },
+ {
+  "id": "LM31",
+  "match": null,
+  "reason": "No option is an M12 x 60 mm hex cap screw, since size or item type differs in each."
+ },
+ {
+  "id": "LM33",
+  "match": null,
+  "reason": "Freight and handling is a fee, not an item."
+ },
+ {
+  "id": "LM35",
+  "match": null,
+  "reason": "No option is tomato sauce."
+ },
+ {
+  "id": "LM37",
+  "match": null,
+  "reason": "No option is a T8, 4 ft, 5000K LED tube."
+ },
+ {
+  "id": "LM39",
+  "match": null,
+  "reason": "No option is a Phillips #2 x 2 in power bit."
+ }
+]

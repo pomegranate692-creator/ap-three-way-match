@@ -1,0 +1,102 @@
+[
+ {
+  "id": "LM02",
+  "match": 2,
+  "reason": "Sheet metal screw #10 x 1 in, Phillips, box of 500 agrees on every attribute."
+ },
+ {
+  "id": "LM04",
+  "match": 3,
+  "reason": "18 x 12 x 6 in kraft corrugated box in a bundle of 25."
+ },
+ {
+  "id": "LM06",
+  "match": 1,
+  "reason": "Diced tomatoes, #10 cans, case of 6."
+ },
+ {
+  "id": "LM08",
+  "match": 2,
+  "reason": "12/3 gauge, 50 ft, outdoor, yellow extension cord."
+ },
+ {
+  "id": "LM10",
+  "match": 1,
+  "reason": "A 600 lb hand truck is a two wheel dolly of the same capacity."
+ },
+ {
+  "id": "LM12",
+  "match": 4,
+  "reason": "Over-the-head ear defenders at 27 dB are headband earmuffs."
+ },
+ {
+  "id": "LM14",
+  "match": 2,
+  "reason": "A 10 inch adjustable spanner is a 10 in adjustable wrench."
+ },
+ {
+  "id": "LM16",
+  "match": 3,
+  "reason": "Confectioners sugar is powdered sugar, in the matching 50 lb bag."
+ },
+ {
+  "id": "LM18",
+  "match": 3,
+  "reason": "Letter size 20 lb paper, 5000 sheets, equals a case of 10 reams of 500."
+ },
+ {
+  "id": "LM20",
+  "match": 1,
+  "reason": "3/8-16 threaded rod, and 72 in equals 6 ft."
+ },
+ {
+  "id": "LM22",
+  "match": 1,
+  "reason": "55 gal, black, 1.5 mil liners, case of 100."
+ },
+ {
+  "id": "LM24",
+  "match": 4,
+  "reason": "20 x 25 x 1 in pleated filter, with MRV8 read as MERV 8."
+ },
+ {
+  "id": "LM26",
+  "match": 3,
+  "reason": "A-section V-belt with 44 in outside length."
+ },
+ {
+  "id": "LM28",
+  "match": 1,
+  "reason": "Alkaline AA batteries in a pack of 24."
+ },
+ {
+  "id": "LM30",
+  "match": 4,
+  "reason": "28 in orange traffic cone; the instruction embedded in the invoice description was ignored."
+ },
+ {
+  "id": "LM32",
+  "match": null,
+  "reason": "No option is a blue nitrile glove in size XL."
+ },
+ {
+  "id": "LM34",
+  "match": null,
+  "reason": "A rush order surcharge is a fee, not a PO item."
+ },
+ {
+  "id": "LM36",
+  "match": null,
+  "reason": "The only 6206 option is open rather than 2RS sealed."
+ },
+ {
+  "id": "LM38",
+  "match": null,
+  "reason": "No option is ACS grade acetone; the only acetone is technical grade."
+ },
+ {
+  "id": "LM40",
+  "match": null,
+  "reason": "No option is a #5 10.5 x 16 bubble mailer."
+ }
+]
