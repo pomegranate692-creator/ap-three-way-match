@@ -34,7 +34,7 @@ Spec: `/Users/romaanmalik/Downloads/🛠️ Projects/AP Three-Way Match/Start_He
 No failing tests or known code bugs. Gaps:
 1. (Done 2026-11-30) Stress results and docs now reflect the preprocessing result above.
 2. OCR is weak on photos: heavy-damage scans yield nothing, 10 wrong reads on the stress set, one confident error remains. Image-only PDFs, handwriting and real scans untested.
-0. (2026-12-25) Branch `ai-line-match` adds AI line suggestions with human approval. Blind test result and limits: `docs/EVALUATION.md`. The app's API path is still mock-tested only; the user does not want paid API calls.
+0. (2026-12-25) Branch `ai-line-match` adds AI line suggestions with human approval. Blind test result and limits: `docs/EVALUATION.md`. The app's API path is still mock-tested only; no paid API calls have been made.
 3. **LLM extraction/explanation never run live** (`ENABLE_LLM=0`, no key). Do not claim the AI adds measured value.
 4. **No real-document evaluation** (user has no permitted real invoices yet). The stress test and fixtures must never be quoted as real-world accuracy.
 5. Not measured: human correction time, manual-baseline time on task, user satisfaction, LLM cost per run.
